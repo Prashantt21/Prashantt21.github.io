@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prashant Rajput CV</title>
+<meta name="description" content="CV of Prashant Rajput, data analyst moving into data science: Python, SQL, Azure, Power BI, forecasting and marketing analytics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:14mm 15mm}
+*{box-sizing:border-box}
+body{margin:0;background:#eee8f0;color:#1a1420;font:10.5pt/1.45 Inter,Arial,sans-serif}
+.sheet{max-width:210mm;margin:24px auto;background:#fff;padding:16mm 17mm;box-shadow:0 2px 14px rgba(40,10,50,.12)}
+.bar{max-width:210mm;margin:16px auto 0;display:flex;gap:10px;justify-content:flex-end;padding:0 4px}
+.bar a{font:500 14px Inter,sans-serif;text-decoration:none;padding:10px 16px;border-radius:20px;background:#1a0f1f;color:#fff}
+.bar a.alt{background:transparent;color:#1a0f1f;border:1px solid #1a0f1f}
+a{color:#8a1f45}
+h1{font-size:24pt;font-weight:600;letter-spacing:-.02em;margin:0;line-height:1.1}
+.title{font-weight:600;color:#8a1f45;margin:4px 0 6px}
+.contact{font-size:9.5pt;color:#433a4a}
+.contact a{color:#433a4a}
+h2{font-size:10.5pt;font-weight:700;color:#8a1f45;margin:14px 0 6px;padding-bottom:3px;border-bottom:1.5px solid #e6c9d3}
+p{margin:0 0 6px}
+ul{margin:4px 0 8px;padding-left:16px}
+li{margin:2px 0}
+.job{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:8px}
+.job b{font-weight:600}
+.job span{color:#433a4a;font-size:9.5pt;white-space:nowrap}
+.skills{display:grid;grid-template-columns:auto 1fr;gap:3px 12px}
+.skills dt{font-weight:600;white-space:nowrap}
+.skills dd{margin:0}
+.proj li b{font-weight:600}
+.proj a{font-size:9.5pt}
+@media(max-width:640px){.sheet{margin:0;padding:22px 18px;box-shadow:none}.bar{margin:12px 12px 0;justify-content:flex-start;flex-wrap:wrap}.job{flex-direction:column;gap:0}.skills{grid-template-columns:1fr}.skills dt{margin-top:6px}}
+@media print{body{background:#fff}.sheet{margin:0;padding:0;box-shadow:none;max-width:none}.bar{display:none}h2{break-after:avoid}.job{break-after:avoid}li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="bar"><a class="alt" href="./">Portfolio</a><a href="Prashant_Rajput_CV.pdf" download>Download PDF</a></div>
+<main class="sheet">
+  <h1>Prashant Rajput</h1>
+  <p class="title">Data Analyst | eCommerce Analytics · Azure Data Pipelines · Machine Learning</p>
+  <p class="contact">Ahmedabad, Gujarat · <a href="mailto:prashanttr21@gmail.com">prashanttr21@gmail.com</a> · <a href="https://www.linkedin.com/in/prashantrajput21/">linkedin.com/in/prashantrajput21</a> · <a href="https://github.com/Prashantt21">github.com/Prashantt21</a> · Portfolio: <a href="https://prashantt21.github.io">prashantt21.github.io</a></p>
+
+  <h2>Summary</h2>
+  <p>Data Analyst with 4+ years in eCommerce, healthcare and B2B analytics. At Renee Cosmetics, built the Azure data pipeline behind sales from 9 marketplaces, moving reporting from T+2 to the same day and cutting daily preparation from 2–3 hours to under 30 minutes. Applies regression, forecasting and A/B testing to sales and marketing problems, and is moving into Data Science roles in demand forecasting, marketing attribution and customer analytics.</p>
+
+  <h2>Technical skills</h2>
+  <dl class="skills">
+    <dt>Data Science</dt><dd>Regression, time-series forecasting, A/B testing, statistical analysis, feature engineering, EDA, marketing attribution</dd>
+    <dt>Programming</dt><dd>Python (pandas, NumPy, scikit-learn, pyodbc, pdfplumber), SQL, T-SQL, DAX, Power Query</dd>
+    <dt>Data Engineering &amp; Cloud</dt><dd>Azure SQL, Azure Functions, Azure Data Factory, ETL pipelines, data modelling, data warehousing, REST APIs (Microsoft Graph, Windsor.ai)</dd>
+    <dt>BI &amp; Visualization</dt><dd>Power BI, Deneb (Vega-Lite), Tableau, Advanced Excel</dd>
+    <dt>Tools</dt><dd>Git, OneDrive/SharePoint automation</dd>
+  </dl>
+
+  <h2>Professional experience</h2>
+  <div class="job"><b>Data Analyst | Renee Cosmetics, Ahmedabad</b><span>Oct 2025 – Present</span></div>
+  <ul>
+    <li>Built a Python ETL pipeline that consolidates sales from 9 marketplaces (Amazon, Flipkart, Nykaa, Myntra, Meesho, Blinkit, Instamart, Zepto, Shopify) into a 17-table Azure SQL warehouse, loading 450–500 files a month.</li>
+    <li>Cut daily report preparation from 2–3 hours of manual Excel work to 15–30 minutes by automating loads with a scheduled Azure Function, audit logging and a OneDrive file-watcher.</li>
+    <li>Made marketplace data available the same day instead of T+2/T+3 by designing a T-SQL model with a master SKU table, SKU/ASIN/FSN/EAN mappers and incremental replace-by-date loads.</li>
+    <li>Built a marketing attribution pipeline (Windsor.ai API to Azure SQL) linking Shopify orders to Meta Ads campaigns through UTM parameters, so ad spend is tied to revenue daily.</li>
+    <li>Delivered a unified Power BI model (ROAS, CPA, Ad Spend % of Sales) used by founders, marketing, finance and category teams to track sales and allocate ad budgets.</li>
+    <li>Saved finance an estimated 15–25 hours a month by automating invoice and credit-note reconciliation, including a PDF classifier for Meesho tax invoices vs. credit notes.</li>
+    <li>Standardized 450–500 messy files a month (date serials, mixed formats, scientific-notation SKUs, inconsistent headers) with header auto-detection and column alias mapping.</li>
+  </ul>
+  <div class="job"><b>Data Analyst / MIS Analyst | Advantmed LLP</b><span>May 2024 – Oct 2025</span></div>
+  <ul>
+    <li>Improved operational efficiency by 15% by turning workflow problems into Python and SQL analyses.</li>
+    <li>Ran A/B tests and statistical analyses to evaluate process changes for continuous quality improvement.</li>
+    <li>Reduced data retrieval time by 20% with automated SQL ETL and reporting pipelines.</li>
+    <li>Built and maintained 10+ Power BI dashboards for 200+ users monitoring KPIs in real time.</li>
+  </ul>
+  <div class="job"><b>Technical Marketing Engineer (Data &amp; Analytics) | Torrecid India Pvt. Ltd.</b><span>Sep 2022 – May 2024</span></div>
+  <ul>
+    <li>Applied customer segmentation to match product features with market demand, guiding roadmap decisions.</li>
+    <li>Used customer, market-trend and cohort analysis in stakeholder presentations, raising engagement by 25%.</li>
+    <li>Built Excel sales trackers that helped the B2B sales team find high-value opportunities.</li>
+  </ul>
+
+  <h2>Projects</h2>
+  <ul class="proj">
+    <li><b>Sales Demand Forecasting (Python, scikit-learn, time series):</b> 28-day-ahead SKU forecasts through festival sales; a gradient-boosting model cut error to 24.9% WAPE vs 44.7% for a moving average in rolling backtests. <a href="https://github.com/Prashantt21/sales-demand-forecasting">github.com/Prashantt21/sales-demand-forecasting</a></li>
+    <li><b>Multi-Marketplace Sales Warehouse (Python, Azure Functions, T-SQL):</b> daily ETL of 9 channels into a 17-table Azure SQL warehouse with incremental loads, data-quality handling and audit logging. <a href="https://github.com/Prashantt21/marketplace-sales-warehouse">github.com/Prashantt21/marketplace-sales-warehouse</a></li>
+    <li><b>Marketing Attribution and ROAS Analytics (Windsor.ai API, SQL, Power BI):</b> Shopify orders linked to Meta Ads campaigns via UTMs, with ROAS, CPA and Ad Spend % of Sales KPIs. <a href="https://github.com/Prashantt21/marketing-attribution-roas">github.com/Prashantt21/marketing-attribution-roas</a></li>
+    <li><b>Housing Price Prediction (Python, scikit-learn, feature engineering):</b> end-to-end regression pipeline with data cleaning, correlation analysis and interpretable feature importance.</li>
+  </ul>
+
+  <h2>Education</h2>
+  <div class="job"><b>B.E. Mechanical Engineering | Gujarat Technological University</b><span>Aug 2018 – May 2022</span></div>
+
+  <h2>Certifications</h2>
+  <ul>
+    <li>Google Data Analytics Professional Certificate</li>
+    <li>PW Skills – Data Science with Generative AI (2025): Python, SQL, Statistics, Machine Learning</li>
+    <li>Microsoft Power BI Data Analyst (PL-300) – in progress</li>
+  </ul>
+</main>
+</body>
+</html>

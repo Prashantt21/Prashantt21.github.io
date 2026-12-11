@@ -1,5 +1,6 @@
 # Prashant Rajput: portfolio
 
-Live at https://prashantt21.github.io
+Live at https://prashantt21.github.io · CV: https://prashantt21.github.io/resume.html
 
-To add a project, edit the `PROJECTS` list near the top of the script in `index.html` and push. The chart, counts, filters and cards update by themselves.
+- `index.html`: portfolio. To add a project, edit the `PROJECTS` list near the top of its script.
+- `resume.html`: CV page. After editing it, regenerate `Prashant_Rajput_CV.pdf` (print to PDF, A4).
