@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prashant Rajput portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a data analyst, built from their GitHub profile. It shows an open-to-work status, what the analyst brings to a team and target roles, a growth chart of projects over time, filterable project cards for SQL, Python, statistics, machine learning and Flask work, a skills panel, experience and contact links. Dark plum developer-portfolio style, like a personal site or online resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a data analyst's personal site, calm and exact
+   IDEA an analyst's own report: the portfolio is itself a dataset, charted
+   PICTURE stepped growth curve of every project by date, last figure at its summit
+   COLOUR plum-black ground, white ink, rose accent, dusk support
+   TYPE Inter Tight 300 large + Inter
+   LAYOUT laptop: title and links across the top, chart full width under; phone: stacked */
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24152b;--line:#3b2a44;--ink:#fff;--mute:#c9bcd3;--rose:#ff8fa3;--dusk:#8f7aa8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px)}
+nav b{font:600 17px "Inter Tight",sans-serif}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav .links a{text-decoration:none;color:var(--mute);font-size:15px;padding:8px 0}
+nav .links a:hover{color:var(--rose)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-weight:300;font-size:clamp(40px,6vw,72px)}
+.role{font-size:clamp(18px,2vw,22px);color:var(--mute);margin:14px 0 0;max-width:34em}
+.role em{font-style:normal;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-left:1px solid var(--line);padding-left:24px}
+.facts div{font-size:14px;color:var(--mute)}
+.facts strong{display:block;font:300 clamp(30px,4vw,44px)/1 "Inter Tight",sans-serif;color:var(--ink);margin-bottom:4px;white-space:nowrap}
+.chartbox{margin-top:32px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:18px 18px 8px}
+.chartbox h2{font-size:20px;font-weight:500}
+.chartbox p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.fig{position:relative;height:clamp(260px,34vw,380px);margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg2);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 10px;border-radius:4px;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px));opacity:0;transition:opacity .15s}
+.tip.on{opacity:1}
+.sec-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.sec-head h2{font-size:clamp(30px,4vw,42px);font-weight:300}
+.sec-head p{margin:6px 0 0;color:var(--mute);max-width:40em}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.chip:hover{border-color:var(--dusk);color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#1a0f1f}
+.chip:focus-visible,input:focus-visible,.btn:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+#q{font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,240px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-radius:6px;background:var(--bg);text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--rose);transform:translateY(-2px)}
+.card .top{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+.card .cat{color:var(--rose)}
+.card h3{font-size:21px;font-weight:500}
+.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;padding:2px 9px;border-radius:4px;background:color-mix(in srgb,var(--dusk) 22%,transparent);color:var(--ink)}
+.card .go{font-size:14px;color:var(--ink);font-weight:500}
+.card.feat{background:linear-gradient(160deg,color-mix(in srgb,var(--rose) 14%,var(--bg)),var(--bg) 60%)}
+.empty{padding:32px;border:1px dashed var(--line);border-radius:6px;color:var(--mute);text-align:center}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+.skill h3{font-size:19px;font-weight:500;margin-bottom:12px}
+.tl{display:grid;gap:0}
+.tl div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.tl time{color:var(--rose);font-weight:500;white-space:nowrap}
+.tl h3{font-size:21px;font-weight:500}
+.tl p{margin:6px 0 0;color:var(--mute)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.contact h2{font-size:clamp(34px,5vw,56px);font-weight:300}
+.contact>div>p{color:var(--mute);max-width:30em}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.mail code{font:500 18px Inter,sans-serif;overflow-wrap:anywhere}
+.btn{font:500 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--rose);color:#1a0f1f;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.profiles{display:grid;gap:0}
+.profiles a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;font-size:18px}
+.profiles a span{color:var(--mute);font-size:15px;overflow-wrap:anywhere;text-align:right}
+.profiles a:hover{color:var(--rose)}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.status{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:6px 14px;border-radius:20px;border:1px solid color-mix(in srgb,#5be3a0 45%,transparent);color:#9df0c4;font-size:14px;font-weight:500}
+.status i{width:8px;height:8px;border-radius:50%;background:#5be3a0;box-shadow:0 0 0 4px color-mix(in srgb,#5be3a0 25%,transparent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,#5be3a0 0%,transparent)}}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--rose);color:var(--rose)}
+nav .links a.hire{color:#1a0f1f;background:var(--rose);padding:8px 16px;border-radius:18px;font-weight:600}
+nav .links a.hire:hover{color:#1a0f1f;filter:brightness(1.08)}
+.value{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.value>div{display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.value h3{font-size:22px;font-weight:500}
+.value p{margin:0;color:var(--mute);flex:1}
+.value a{color:var(--rose);font-weight:500;font-size:15px;text-decoration:none;padding:6px 0}
+.value a:hover{text-decoration:underline}
+.roles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px}
+.roles span{color:var(--mute);margin-right:6px}
+.roles b,.pills b{font-weight:500;font-size:15px;padding:6px 12px;border-radius:4px;border:1px solid var(--line)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills b.hot{background:var(--rose);border-color:var(--rose);color:#1a0f1f}
+.card .shows{font-size:14px;color:var(--ink);border-left:2px solid var(--rose);padding-left:10px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.facts{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}.contact{grid-template-columns:minmax(0,1fr)}.value{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tl div{grid-template-columns:minmax(0,1fr);gap:4px}nav .links{gap:2px 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.tip{transition:none}.status i{animation:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Prashant Rajput</b><div class="links"><a href="#value">Why hire me</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact" class="hire">Hire me</a></div></div></nav>
+
+<header class="band"><div class="wrap">
+  <div class="hero">
+    <div>
+      <p class="status"><i></i>Open to Data Scientist and Analytics roles</p>
+      <h1>Prashant Rajput</h1>
+      <p class="role"><em>Data analyst with 4+ years</em> in eCommerce, healthcare and B2B analytics. I build the pipelines, models and Power BI dashboards that teams run their day on, and I'm moving into data science: demand forecasting, marketing attribution and customer analytics.</p>
+      <div class="cta"><a class="btn" href="#contact">Contact me</a><a class="btn ghost" href="#projects">See my work</a><a class="btn ghost" href="https://www.linkedin.com/in/prashantrajput21/" target="_blank" rel="noopener">LinkedIn</a></div>
+    </div>
+    <div class="facts" id="facts"></div>
+  </div>
+  <div class="chartbox">
+    <h2 id="chartTitle">Projects shipped to GitHub</h2>
+    <p>Each step is a repository, placed at its latest update. Hover or tap a dot for its name.</p>
+    <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Cumulative number of projects over time"></svg><div class="tip" id="tip"></div></div>
+  </div>
+</div></header>
+
+<section class="band alt" id="value"><div class="wrap">
+  <div class="sec-head"><div><h2>What I bring to your team</h2><p>The work a hiring team needs from an analyst, each backed by real experience or a public project.</p></div></div>
+  <div class="value">
+    <div><h3>Same-day data, not T+2</h3><p>Built the Azure pipeline that loads 450–500 messy files a month from 9 marketplaces, cutting daily report prep from 2–3 hours to under 30 minutes.</p><a href="#projects" data-f="Data engineering">Proof: data engineering</a></div>
+    <div><h3>Ad spend tied to revenue</h3><p>Linked Shopify orders to Meta Ads campaigns through UTMs, so founders and marketing see ROAS and CPA every morning and move budget on facts.</p><a href="#projects" data-f="Marketing analytics">Proof: attribution project</a></div>
+    <div><h3>Models that beat the baseline</h3><p>Forecasting, regression and A/B testing applied to sales problems, evaluated honestly with backtests against simple methods.</p><a href="#projects" data-f="ML &amp; statistics">Proof: ML projects</a></div>
+  </div>
+  <div class="roles"><span>Roles I'm looking for</span><b>Data Scientist</b><b>Analytics Engineer</b><b>Data Engineer</b><b>Senior Data Analyst</b></div>
+  <div class="roles"><span>Locations</span><b>Ahmedabad</b><b>Remote</b><b>Pune</b><b>Mumbai</b><b>Gurugram</b></div>
+</div></section>
+
+<section class="band" id="projects"><div class="wrap">
+  <div class="sec-head">
+    <div><h2>Projects</h2><p>Flagship projects come first, each with what it shows an employer. Click any card to open the code on GitHub.</p></div>
+    <input id="q" type="search" placeholder="Search projects" aria-label="Search projects">
+  </div>
+  <div class="tools" id="filters" style="margin-bottom:20px"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band alt" id="skills"><div class="wrap">
+  <div class="sec-head"><div><h2>Skills</h2><p>Tools used at work and across the projects above. Highlighted ones are the core of daily work.</p></div></div>
+  <div class="cols" id="skillCols"></div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <div class="sec-head"><div><h2>Experience</h2></div></div>
+  <div class="tl">
+    <div><time>Oct 2025 – now</time><section><h3>Data Analyst, Renee Cosmetics</h3><p>Built a Python ETL pipeline that loads sales from 9 marketplaces into a 17-table Azure SQL warehouse, making data available the same day instead of T+2. Cut daily report prep from 2–3 hours to 15–30 minutes, built Meta Ads attribution and a unified Power BI model (ROAS, CPA, Ad Spend % of Sales), and saved finance an estimated 15–25 hours a month by automating invoice reconciliation.</p></section></div>
+    <div><time>May 2024 – Oct 2025</time><section><h3>Data Analyst / MIS Analyst, Advantmed LLP</h3><p>Built and maintained 10+ Power BI dashboards for 200+ users, cut data retrieval time by 20% with automated SQL ETL, improved operational efficiency by 15% through Python and SQL analysis, and ran A/B tests on process changes.</p></section></div>
+    <div><time>Sep 2022 – May 2024</time><section><h3>Technical Marketing Engineer (Data &amp; Analytics), Torrecid India</h3><p>Used customer segmentation, cohort and market-trend analysis to guide product decisions, raising stakeholder engagement by 25%, and built Excel sales trackers for the B2B team.</p></section></div>
+    <div><time>2018 – 2022</time><section><h3>B.E. Mechanical Engineering, Gujarat Technological University</h3><p>Google Data Analytics Professional Certificate · PW Skills Data Science with Generative AI (2025) · Microsoft PL-300 Power BI Data Analyst in progress.</p></section></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="contact"><div class="wrap contact">
+  <div>
+    <h2>Hiring for data? Let's talk.</h2>
+    <p>I'm looking for Data Scientist, Analytics Engineer, Data Engineer and Senior Data Analyst roles in Ahmedabad, Pune, Mumbai, Gurugram or remote. Email me for my CV or a walkthrough of any project here.</p>
+    <div class="mail"><code id="email">prashanttr21@gmail.com</code><button class="btn" id="copy" type="button">Copy email</button></div>
+  </div>
+  <div class="profiles">
+    <a href="https://github.com/Prashantt21" target="_blank" rel="noopener">GitHub <span>github.com/Prashantt21</span></a>
+    <a href="https://www.linkedin.com/in/prashantrajput21/" target="_blank" rel="noopener">LinkedIn <span>in/prashantrajput21</span></a>
+    <a href="https://www.hackerrank.com/profile/prashantt21" target="_blank" rel="noopener">HackerRank <span>profile/prashantt21</span></a>
+    <a href="https://leetcode.com/u/prashantt21/" target="_blank" rel="noopener">LeetCode <span>u/prashantt21</span></a>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap"><span>Prashant Rajput, Ahmedabad</span><span>Open to data science and analytics roles</span></div></footer>
+
+<script>
+{
+/* ============================================================
+   ADD A NEW PROJECT: copy one block below, paste it at the top
+   of the list and change the values. Everything on the page
+   (chart, counts, filters, cards) updates by itself.
+   cat must be one of the CATS names. date is YYYY-MM-DD.
+   featured:true puts it first with a highlighted card.
+   shows:"..." (optional) is one line on what it proves to an employer.
+   ============================================================ */
+const PROJECTS = [
+  {name:"Sales Demand Forecasting", repo:"sales-demand-forecasting", date:"2026-12-11", cat:"ML & statistics", featured:true,
+   shows:"Cuts 28-day forecast error from 45% to 25% WAPE versus a moving average, tested on rolling backtests.",
+   desc:"Forecasts daily units per SKU 28 days ahead through festival sales, with leak-free lag features, a Poisson gradient-boosting model and feature importance.",
+   tags:["scikit-learn","Time series","Backtesting"]},
+  {name:"Marketing Attribution and ROAS", repo:"marketing-attribution-roas", date:"2026-12-11", cat:"Marketing analytics", featured:true,
+   shows:"Ties every Meta Ads rupee to Shopify revenue and flags campaigns under the ROAS target.",
+   desc:"Parses messy UTM tags, matches orders to campaigns by ID or normalised name, and reports ROAS, CPA, CTR, CVR and ad spend as a share of sales.",
+   tags:["pandas","UTM attribution","T-SQL"]},
+  {name:"Multi-marketplace Sales Warehouse", repo:"marketplace-sales-warehouse", date:"2026-12-11", cat:"Data engineering", featured:true,
+   shows:"Rebuild of a production pipeline that moved reporting from T+2 to same day.",
+   desc:"Python ETL that cleans exports from 9 marketplaces (header detection, Excel date serials, damaged EANs), maps ASIN/FSN/EAN to a master SKU and loads by date with an audit log.",
+   tags:["Python","ETL","Azure SQL"]},
+  {name:"Feature Engineering", repo:"Feature_engineering", shows:"Understands the ML workflow, from preprocessing and encoding to model evaluation.", date:"2026-08-29", cat:"ML & statistics", featured:true,
+   desc:"A study guide on core machine learning and feature engineering: preprocessing, correlation, model fitting, scaling and encoding with scikit-learn.",
+   tags:["scikit-learn","Preprocessing","Encoding"]},
+  {name:"Statistics Advanced 1", repo:"Statistics_advanced_1", date:"2025-10-08", cat:"ML & statistics",
+   desc:"Advanced statistics assignment work.", tags:["Statistics"]},
+  {name:"Statistics Advanced 2", repo:"Statistics_advanced_2", date:"2025-10-07", cat:"ML & statistics",
+   desc:"Advanced statistics assignment work, part two.", tags:["Statistics"]},
+  {name:"Statistics Basics", repo:"Statistics_basic_", date:"2025-08-21", cat:"ML & statistics",
+   desc:"Fundamentals of descriptive and inferential statistics.", tags:["Statistics"]},
+  {name:"COVID-19 SQL Analysis", repo:"sql-covid-data-analysis-portfolio", shows:"Can turn a large public dataset into clear KPIs with SQL.", date:"2025-08-02", cat:"SQL", featured:true,
+   desc:"Infection rates, death rates and country-level trends from global COVID-19 deaths and vaccination data, with aggregation, casting and percentage metrics.",
+   tags:["T-SQL","SQL Server","Aggregation"]},
+  {name:"Nashville Housing Data Cleaning", repo:"sql-data-cleaning-nashville-housing", shows:"Can take dirty real-world data and make it analysis-ready.", date:"2025-08-02", cat:"SQL", featured:true,
+   desc:"A full cleaning workflow on real-estate data: standardised dates, self-joins to fill missing addresses, address parsing, de-duplication.",
+   tags:["T-SQL","Data cleaning","Self-joins"]},
+  {name:"Amazon Price Tracker", repo:"Amazon_web_scrapper", shows:"Automates data collection and alerting end to end in Python.", date:"2025-08-02", cat:"Python & analysis",
+   desc:"Scrapes a product's title and price on a schedule, logs it to CSV and sends an email alert when the price drops below a target.",
+   tags:["BeautifulSoup","requests","smtplib"]},
+  {name:"Data Analysis Portfolio", repo:"Portfolio_Projects", date:"2025-08-02", cat:"Python & analysis",
+   desc:"The collected portfolio: COVID SQL analysis, Nashville cleaning, EDA, and advanced Pandas and NumPy notebooks.",
+   tags:["SQL","Pandas","NumPy"]},
+  {name:"Housing EDA", repo:"eda-project-python", shows:"Finds patterns and outliers and explains what drives a target.", date:"2025-07-28", cat:"Python & analysis",
+   desc:"Exploratory analysis of a housing dataset: distributions, missing values, outliers, and correlation heatmaps against price.",
+   tags:["Pandas","Seaborn","Matplotlib"]},
+  {name:"RESTful API and Flask", repo:"Restful-API-and-Flask", shows:"Can serve data through an API, not only analyse it.", date:"2025-07-17", cat:"Web & APIs",
+   desc:"REST principles and Flask in practice: routes, Jinja templates, JSON endpoints, forms, sessions, error handlers and Blueprints.",
+   tags:["Flask","REST","Jinja2"]},
+  {name:"Data Toolkit", repo:"Data_toolkit", date:"2025-06-20", cat:"Python & analysis",
+   desc:"A reference notebook for cleaning, EDA, visualisation, encoding, scaling, train/test splits and a first linear regression.",
+   tags:["Pandas","scikit-learn","Seaborn"]},
+  {name:"File and Exception Handling", repo:"File-Exceptional-Handling", date:"2025-04-20", cat:"Python foundations",
+   desc:"Reading and writing files and handling errors cleanly in Python.", tags:["Python"]},
+  {name:"OOP Concepts", repo:"OOPs-Concepts", date:"2025-04-03", cat:"Python foundations",
+   desc:"Classes, inheritance, encapsulation and polymorphism in Python.", tags:["Python","OOP"]},
+  {name:"Function Assignment", repo:"Function-Assignment", date:"2025-03-16", cat:"Python foundations",
+   desc:"Practice problems on writing and using Python functions.", tags:["Python"]},
+  {name:"Data Structures", repo:"Data-Structure", date:"2025-02-24", cat:"Python foundations",
+   desc:"Lists, tuples, sets and dictionaries in Python.", tags:["Python"]},
+  {name:"Functions", repo:"Functions", date:"2025-02-10", cat:"Python foundations",
+   desc:"Python function basics.", tags:["Python"]},
+];
+const CATS = ["Data engineering","Marketing analytics","ML & statistics","SQL","Python & analysis","Web & APIs","Python foundations"];
+const SKILLS = [
+  {h:"Data science", rows:[["Regression",1],["Time-series forecasting",1],["A/B testing",1],["Statistics"],["Feature engineering"],["EDA"],["Marketing attribution"]]},
+  {h:"Programming", rows:[["Python",1],["SQL / T-SQL",1],["pandas",1],["NumPy"],["scikit-learn"],["DAX"],["Power Query"]]},
+  {h:"Data engineering and cloud", rows:[["Azure SQL",1],["Azure Functions",1],["ETL pipelines",1],["Azure Data Factory"],["Data modelling"],["REST APIs"],["Git"]]},
+  {h:"BI and visualisation", rows:[["Power BI",1],["Advanced Excel",1],["Deneb (Vega-Lite)"],["Tableau"],["Matplotlib"]]},
+];
+const GH = "https://github.com/";
+const USER = "Prashantt21";
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const day = s => {const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d);};
+const fmt = s => day(s).toLocaleDateString("en-GB",{month:"short",year:"numeric"});
+const list = PROJECTS.slice().sort((a,b) => (b.featured?1:0)-(a.featured?1:0) || b.date.localeCompare(a.date));
+
+/* headline figures */
+const n = PROJECTS.length;
+const first = PROJECTS.map(p => p.date).sort()[0];
+document.getElementById("facts").innerHTML =
+  `<div><strong>4+ yrs</strong>in analytics roles</div>` +
+  `<div><strong>9</strong>marketplaces in one warehouse</div>` +
+  `<div><strong>${n}</strong>projects on GitHub</div>`;
+
+/* filters and cards */
+let cat = "All", q = "";
+const filters = document.getElementById("filters");
+filters.innerHTML = ["All", ...CATS].map(c => {
+  const k = c === "All" ? n : PROJECTS.filter(p => p.cat === c).length;
+  return `<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)} ${k}</button>`;
+}).join("");
+filters.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  cat = b.dataset.c;
+  filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+});
+document.getElementById("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
+
+function render(){
+  const rows = list.filter(p => (cat === "All" || p.cat === cat) &&
+    (!q || [p.name, p.desc, p.cat, ...p.tags].join(" ").toLowerCase().includes(q)));
+  document.getElementById("grid").innerHTML = rows.length ? rows.map(p => `
+    <a class="card${p.featured ? " feat" : ""}" href="${GH}${USER}/${encodeURIComponent(p.repo)}" target="_blank" rel="noopener">
+      <div class="top"><span class="cat">${esc(p.cat)}</span><span>${esc(fmt(p.date))}</span></div>
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p.desc)}</p>
+      ${p.shows ? `<div class="shows">${esc(p.shows)}</div>` : ""}
+      <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
+      <span class="go">View repository</span>
+    </a>`).join("") : `<div class="empty">No projects match. Try another word or filter.</div>`;
+}
+render();
+
+document.querySelectorAll("[data-f]").forEach(a => a.addEventListener("click", () => {
+  const b = filters.querySelector(`[data-c="${CSS.escape(a.dataset.f)}"]`); if (b) b.click();
+}));
+
+/* skills */
+document.getElementById("skillCols").innerHTML = SKILLS.map(s => `<div class="skill"><h3>${esc(s.h)}</h3>${
+  `<div class="pills">${s.rows.map(([k,hot]) => `<b class="${hot?"hot":""}">${esc(k)}</b>`).join("")}</div>`}</div>`).join("");
+
+/* chart: cumulative projects over time */
+const svg = document.getElementById("chart"), tip = document.getElementById("tip"), fig = document.getElementById("fig");
+const pts = PROJECTS.slice().sort((a,b) => a.date.localeCompare(b.date)).map((p,i) => ({p, t:day(p.date).getTime(), y:i+1}));
+const now = new Date(); now.setHours(0,0,0,0);
+function draw(){
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+  const m = {l:34, r:W < 520 ? 16 : 24, t:34, b:30};
+  const t0 = new Date(day(first).getFullYear(), day(first).getMonth(), 1).getTime(), t1 = Math.max(now.getTime(), pts[pts.length-1].t);
+  const yMax = Math.ceil((n + 1) / 5) * 5;
+  const X = t => m.l + (t - t0) / (t1 - t0) * (W - m.l - m.r);
+  const Y = v => H - m.b - v / yMax * (H - m.t - m.b);
+  let d = `M${X(t0)},${Y(0)}`, prev = 0;
+  pts.forEach(o => { d += `H${X(o.t)}V${Y(o.y)}`; prev = o.y; });
+  d += `H${X(t1)}`;
+  const area = d + `V${Y(0)}Z`;
+  let g = `<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fa3" stop-opacity=".55"/><stop offset="1" stop-color="#8f7aa8" stop-opacity=".12"/></linearGradient></defs>`;
+  for (let v = 0; v <= yMax; v += 5) g += `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#3b2a44"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  const step = W < 520 ? 6 : 3;
+  const s0 = new Date(t0);
+  for (let k = 0; ; k += step){
+    const dt = new Date(s0.getFullYear(), s0.getMonth() + k, 1); if (dt.getTime() > t1) break;
+    const lbl = dt.toLocaleDateString("en-GB",{month:"short"}) + (dt.getMonth() < step ? " " + dt.getFullYear() : "");
+    g += `<text x="${X(dt.getTime())}" y="${H-8}" text-anchor="middle">${esc(lbl)}</text>`;
+  }
+  g += `<path d="${area}" fill="url(#gf)"/><path d="${d}" fill="none" stroke="#ff8fa3" stroke-width="2.5" stroke-linejoin="round"/>`;
+  g += pts.map((o,i) => `<circle cx="${X(o.t)}" cy="${Y(o.y)}" r="5" fill="#1a0f1f" stroke="#ff8fa3" stroke-width="2" data-i="${i}" style="cursor:pointer"/><circle cx="${X(o.t)}" cy="${Y(o.y)}" r="14" fill="transparent" data-i="${i}" style="cursor:pointer"/>`).join("");
+  const last = pts[pts.length-1];
+  const lx = Math.min(X(last.t), W - m.r);
+  g += `<text x="${lx}" y="${Y(last.y)-14}" text-anchor="end" style="fill:#fff;font-size:15px;font-weight:600">${n} projects</text>`;
+  svg.innerHTML = g;
+  svg.__pos = pts.map(o => [X(o.t), Y(o.y)]);
+}
+function show(i){
+  const o = pts[i], [x,y] = svg.__pos[i];
+  tip.textContent = `${o.p.name} · ${fmt(o.p.date)}`;
+  const half = tip.offsetWidth / 2 || 80;
+  tip.style.left = Math.max(half, Math.min(fig.clientWidth - half, x)) + "px";
+  tip.style.top = y + "px";
+  tip.classList.add("on");
+}
+svg.addEventListener("pointerover", e => { const i = e.target.dataset?.i; if (i !== undefined) show(+i); });
+svg.addEventListener("pointerout", e => { if (e.target.dataset?.i !== undefined) tip.classList.remove("on"); });
+svg.addEventListener("click", e => { const i = e.target.dataset?.i; if (i !== undefined) show(+i); });
+const ro = new ResizeObserver(draw); ro.observe(svg);
+draw();
+
+/* copy email */
+document.getElementById("copy").addEventListener("click", async e => {
+  try { await navigator.clipboard.writeText(document.getElementById("email").textContent); e.target.textContent = "Copied"; }
+  catch { e.target.textContent = "Select the address to copy"; }
+  setTimeout(() => e.target.textContent = "Copy email", 2000);
+});
+}
+</script>
+</body>
+</html>
